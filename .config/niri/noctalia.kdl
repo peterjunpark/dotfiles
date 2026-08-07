@@ -1,0 +1,35 @@
+layout {
+
+    focus-ring {
+        active-color   "#bccd80"
+        inactive-color "#171a15"
+        urgent-color   "#ea938b"
+    }
+
+    border {
+        active-color   "#bccd80"
+        inactive-color "#171a15"
+        urgent-color   "#ea938b"
+    }
+
+    shadow {
+        color "#171a1570"
+    }
+
+    tab-indicator {
+        active-color   "#bccd80"
+        inactive-color "#667a20"
+        urgent-color   "#ea938b"
+    }
+
+    insert-hint {
+        color "#bccd8080"
+    }
+}
+
+recent-windows {
+    highlight {
+        active-color "#bccd80"
+        urgent-color "#ea938b"
+    }
+}

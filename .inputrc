@@ -1,0 +1,91 @@
+# vim: set foldmethod=marker:
+$include /etc/inputrc
+
+# Make <Esc> instant
+set keyseq-timeout 1
+
+# Vim motions for readline {{{
+set editing-mode vi
+set show-mode-in-prompt on
+set vi-cmd-mode-string [N]\1\e[1 q\2
+set vi-ins-mode-string [I]\1\e[5 q\2
+
+$if mode=vi
+	set keymap vi-command
+
+	# in/around word
+	"diw": "lbdw"
+	"daw": "lbdW"
+	"ciw": "lbcw"
+	"caw": "lbcW"
+	"yiw": "lbyw"
+	"yaw": "lbyW"
+	# in/around double quotes
+	"di\"": "lF\"lmtf\"d`t"
+	"da\"": "lF\"df\""
+	"ci\"": "di\"i"
+	"ca\"": "da\"i"
+	# in/around single quotes
+	"di'": "lF'lmtf'd`t"
+	"da'": "lF'df'"
+	"ci'": "di'i"
+	"ca'": "da'i"
+	# in/around backticks
+	"di`": "lF\`lmtf\`d`t"
+	"da`": "lF\`df\`"
+	"ci`": "di`i"
+	"ca`": "da`i"
+	# in/around parentheses
+	"di(": "lF(lmtf)d`t"
+	"di)": "lF(lmtf)d`t"
+	"da(": "lF(df)"
+	"da)": "lF(df)"
+	"ci(": "di(i"
+	"ci)": "di(i"
+	"ca(": "da(i"
+	"ca)": "da(i"
+	# in/around curly braces
+	"di{": "lF{lmtf}d`t"
+	"di}": "lF{lmtf}d`t"
+	"da{": "lF{df}"
+	"da}": "lF{df}"
+	"ci{": "di{i"
+	"ci}": "di}i"
+	"ca{": "da{i"
+	"ca}": "da}i"
+	# in/around square brackets
+	"di[": "lF[lmtf]d`t"
+	"di]": "lF[lmtf]d`t"
+	"da[": "lF[df]"
+	"da]": "lF[df]"
+	"ci[": "di[i"
+	"ci]": "di]i"
+	"ca[": "da[i"
+	"ca]": "da]i"
+	# in/around angled brackets
+	"di<": "lF<lmtf>d`t"
+	"di>": "lF<lmtf>d`t"
+	"da<": "lF<df>"
+	"da>": "lF<df>"
+	"ci<": "di<i"
+	"ci>": "di>i"
+	"ca<": "da<i"
+	"ca>": "da>i"
+	# in/around forward slashes
+	"di/": "lF/lmtf/d`t"
+	"da/": "lF/df/"
+	"ci/": "di/i"
+	"ca/": "da/i"
+	# in/around colons
+	"di:": "lF:lmtf:d`t"
+	"da:": "lF:df:"
+	"ci:": "di:i"
+	"ca:": "da:i"
+
+	"gg": beginning-of-history
+	"G": end-of-history
+$endif
+# }}}
+
+set show-all-if-ambiguous on
+

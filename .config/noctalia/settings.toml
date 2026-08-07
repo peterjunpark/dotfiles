@@ -1,0 +1,111 @@
+[theme]
+mode           = "auto"
+source         = "custom"
+custom_palette = "olive-crt"
+
+[theme.templates]
+builtin_ids = [ "kitty", "niri" ]
+
+[shell]
+corner_radius_scale = 0
+font_family = "Go"
+# time_format = "{:%H:%M:%s}"
+
+[shell.shadow]
+alpha = 0
+
+[bar]
+order = ["top", "left"]
+
+[bar.top]
+position = "top"
+radius = 0
+margin_ends = 0
+scale = 1.25
+thickness = 28
+
+start  = ["session", "control_center", "tray", "spacer", "spacer", "cpu_label", "cpu_usage", "cpu_temp", "spacer", "gpu_label", "gpu_usage", "gpu_temp", "gpu_vram", "spacer", "ram_label", "ram_used"]
+center = []
+end = ["clock"]
+
+[widget.control_center]
+type = "control-center"
+glyph = "adjustments-alt"
+
+[widget.cpu_label]
+type = "text"
+font_family = "Go Mono"
+text = "CPU:"
+
+[widget.cpu_usage]
+type = "sysmon"
+stat = "cpu_usage"
+display = "graph"
+glyph = "U+0075"
+
+[widget.cpu_temp]
+type = "sysmon"
+stat = "cpu_temp"
+
+[widget.gpu_label]
+type = "text"
+font_family = "Go Mono"
+text = "GPU:"
+
+[widget.gpu_usage]
+type = "sysmon"
+stat = "gpu_usage"
+display = "graph"
+
+[widget.gpu_temp]
+type = "sysmon"
+stat = "gpu_temp"
+
+[widget.gpu_vram]
+type = "sysmon"
+stat = "gpu_vram"
+
+[widget.ram_label]
+type = "text"
+font_family = "Go Mono"
+text = "RAM:"
+
+[widget.ram_used]
+type = "sysmon"
+stat = "ram_used"
+
+[widget.clock]
+format = "{:%A, %e %B %Y, %T}"
+
+[bar.left]
+position = "left"
+background_opacity = 0.0
+radius = 0
+margin_ends = 0
+scale = 1.25
+shadow = false
+thickness = 40
+
+capsule = true
+
+start  = ["workspaces"]
+center = ["audio_vis"]
+end    = []
+
+[widget.audio_vis]
+type = "audio_visualizer"
+bands = 80
+color_1 = "error"
+color_2 = "primary"
+show_when_idle = true
+width = 400
+
+[wallpaper]
+enabled = true
+
+directory = "~/Pictures/Wallpapers"
+directory_dark = "~/Pictures/Wallpapers/Dark"
+directory_light = "~/Pictures/Wallpapers/Light"
+
+[wallpaper.automation]
+enabled = true

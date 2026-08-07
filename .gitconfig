@@ -1,0 +1,16 @@
+[user]
+	email = email@peterjunpark.com
+	name = Peter Jun Park
+[init]
+	defaultBranch = main
+[core]
+	editor = nvim
+[push]
+	useForceIfIncludes = true
+[merge]
+	conflictStyle = zdiff3
+[alias]
+	dotfiles = !git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME
+[includeIf "gitdir:**/amd/**"]
+	path = $HOME/.amd_gitconfig
+
