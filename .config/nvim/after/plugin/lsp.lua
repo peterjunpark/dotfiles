@@ -14,7 +14,7 @@ vim.lsp.enable({
     "html", -- # npm install -g vscode-langservers-extracted
     "lua_ls", -- # xbps-install -S lua-language-server
     "tinymist", -- # xbps-install -S tinymist
-    -- "ts_ls", -- # npm install -g typescript-language-server
+    "tsc", -- # npm install -g typescript
     "ty", -- # uv tool install ty@latest
     "yamlls", -- # npm install -g yaml-language-server
 })

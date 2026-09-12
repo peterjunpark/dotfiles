@@ -63,7 +63,7 @@ vim.o.timeoutlen = 300
 vim.o.undofile = true
 vim.o.virtualedit = "block"
 vim.o.winborder = "single"
-vim.o.wrap = false
+-- vim.o.wrap = false
 
 -- Sync clipboard between OS and Neovim.
 vim.schedule(function()
@@ -142,25 +142,3 @@ key("<leader><space>c", function()
     end
     vim.o.background = "light"
 end, "Toggle dark/light mode")
-
-vim.pack.add({
-    { src = "https://github.com/nvim-mini/mini.icons" },
-    { src = "https://github.com/nvim-mini/mini.notify" },
-    { src = "https://github.com/nvim-mini/mini.statusline" },
-    { src = "https://github.com/nvim-mini/mini.tabline" },
-    { src = "https://github.com/vimcolorschemes/olive-crt.nvim" },
-})
-
-vim.cmd.colorscheme("olive-crt")
-
-local icons = require("mini.icons")
-local icons_config = {}
-if vim.fn.has("wsl") == 1 then
-    icons_config = { style = "ascii" }
-end
-icons.setup(icons_config)
-icons.tweak_lsp_kind()
-
-require("mini.notify").setup()
-require("mini.statusline").setup()
-require("mini.tabline").setup()
