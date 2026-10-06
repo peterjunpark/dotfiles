@@ -53,7 +53,7 @@ binds {
 
 	Mod+P hotkey-overlay-title="Open Clipboard"     { spawn-sh "noctalia msg panel-toggle clipboard"; }
 	Mod+N hotkey-overlay-title="Open Notifications" { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
-	Mod+Slash hotkey-overlay-title="Open Launcher"  { spawn-sh "noctalia msg panel-toggle launcher"; }
+	Mod+Slash hotkey-overlay-title="Open Launcher"  { spawn-sh "fuzzel"; }
 
 	Mod+Shift+Slash                            { show-hotkey-overlay; }
 	// }}}

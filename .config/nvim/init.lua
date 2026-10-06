@@ -59,7 +59,7 @@ vim.o.swapfile = false
 vim.o.timeoutlen = 300
 vim.o.undofile = true
 vim.o.virtualedit = "block"
-vim.o.winborder = "rounded"
+vim.o.winborder = "single"
 -- vim.o.wrap = false
 
 -- Don't sync the system clipboard, so the `+` register stays under our control.
