@@ -1,10 +1,9 @@
 [theme]
 mode           = "auto"
 source         = "custom"
-custom_palette = "olive-crt"
 
 [theme.templates]
-builtin_ids = [ "kitty", "niri" ]
+builtin_ids = [ "niri" ]
 
 [shell]
 corner_radius_scale = 0

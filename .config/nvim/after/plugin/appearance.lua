@@ -4,16 +4,9 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-mini/mini.statuscolumn" },
 	{ src = "https://github.com/nvim-mini/mini.statusline" },
 	{ src = "https://github.com/nvim-mini/mini.tabline" },
-	{ src = "https://github.com/sainnhe/everforest" },
 })
 
-vim.g.everforest_background = "hard"
-vim.g.everforest_better_performance = 1
-vim.g.everforest_disable_italic_comment = 1
-vim.g.everforest_float_style = "dim"
-vim.g.everforest_pmenu_style = "dim"
-vim.g.everforest_ui_contrast = "high"
-vim.cmd.colorscheme("everforest")
+vim.cmd.colorscheme("verdigris")
 
 local icons = require("mini.icons")
 local icons_config = {}

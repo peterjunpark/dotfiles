@@ -40,12 +40,12 @@ vim.o.smartcase = true
 -- vim.o.laststatus = 3
 vim.o.list = true
 vim.opt.listchars = {
-    -- leadmultispace = "»   ",
-    tab = "» ",
-    nbsp = "󱁐",
-    trail = "·",
-    precedes = "",
-    extends = "",
+	-- leadmultispace = "»   ",
+	tab = "» ",
+	nbsp = "󱁐",
+	trail = "·",
+	precedes = "",
+	extends = "",
 }
 vim.o.mouse = "a"
 vim.o.number = true
@@ -67,46 +67,46 @@ vim.o.winborder = "single"
 
 -- Sync clipboard between OS and Neovim.
 vim.schedule(function()
-    vim.o.clipboard = "unnamedplus"
+	vim.o.clipboard = "unnamedplus"
 end)
 
 local ui_augroup = vim.api.nvim_create_augroup("peter.ui", { clear = true })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
-    desc = "Highlight when yanking text.",
-    group = ui_augroup,
-    callback = function()
-        vim.highlight.on_yank()
-    end,
+	desc = "Highlight when yanking text.",
+	group = ui_augroup,
+	callback = function()
+		vim.highlight.on_yank()
+	end,
 })
 
 vim.api.nvim_create_autocmd("VimResized", {
-    desc = "Resize splits when OS window is resized.",
-    group = ui_augroup,
-    callback = function()
-        vim.cmd("tabdo wincmd =")
-    end,
+	desc = "Resize splits when OS window is resized.",
+	group = ui_augroup,
+	callback = function()
+		vim.cmd("tabdo wincmd =")
+	end,
 })
 
 vim.api.nvim_create_autocmd("InsertEnter", {
-    desc = "Show absolute line numbers in insert mode.",
-    group = ui_augroup,
-    callback = function()
-        vim.wo.relativenumber = false
-    end,
+	desc = "Show absolute line numbers in insert mode.",
+	group = ui_augroup,
+	callback = function()
+		vim.wo.relativenumber = false
+	end,
 })
 
 vim.api.nvim_create_autocmd("InsertLeave", {
-    desc = "Show relative line numbers when exiting insert mode.",
-    group = ui_augroup,
-    callback = function()
-        vim.wo.relativenumber = true
-    end,
+	desc = "Show relative line numbers when exiting insert mode.",
+	group = ui_augroup,
+	callback = function()
+		vim.wo.relativenumber = true
+	end,
 })
 
 local function key(lhs, rhs, desc, mode)
-    mode = mode or "n"
-    vim.keymap.set(mode, lhs, rhs, { desc = desc })
+	mode = mode or "n"
+	vim.keymap.set(mode, lhs, rhs, { desc = desc })
 end
 
 key("x", [["_x]], "Yeet to black hole on x")
@@ -136,9 +136,9 @@ key("<leader><space>n", "<cmd>e $MYVIMRC<CR>", "Edit Neovim config")
 key("<leader><space>b", "<cmd>e ~/.bashrc<CR>", "Edit Bash config")
 key("<leader><space>l", "<cmd>checkhealth vim.lsp<CR>", "LSP info")
 key("<leader><space>c", function()
-    if vim.o.background == "light" then
-        vim.o.background = "dark"
-        return
-    end
-    vim.o.background = "light"
+	if vim.o.background == "light" then
+		vim.o.background = "dark"
+		return
+	end
+	vim.o.background = "light"
 end, "Toggle dark/light mode")
