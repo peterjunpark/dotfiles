@@ -14,6 +14,7 @@ conform.setup({
 		go = { "gofumpt" }, -- $ go install golang.org/x/tools/gopls@latest
 		javascript = { "oxfmt" },
 		json = { "oxfmt" },
+		jsonc = { "oxfmt" },
 		kdl = { "kdlfmt" },
 		lua = { "stylua" },
 		markdown = { "oxfmt" },

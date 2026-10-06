@@ -6,7 +6,6 @@ vim.pack.add({
     { src = "https://github.com/nvim-mini/mini.extra" },
     { src = "https://github.com/nvim-mini/mini.bufremove" },
     { src = "https://github.com/stevearc/oil.nvim" },
-    { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
 })
 
 require("gitsigns").setup({
@@ -215,9 +214,3 @@ oil.setup({
 key("<leader>e", oil.open, "Oil: Current directory")
 
 require("terminal").setup()
-
-local render_markdown = require("render-markdown")
--- render_markdown.setup({
---     enabled = true,
--- })
-key("<leader><leader>m", render_markdown.toggle, "Toggle render-markdown")
