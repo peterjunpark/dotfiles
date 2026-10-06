@@ -66,8 +66,8 @@ clue.setup({
         clue.gen_clues.registers(),
         clue.gen_clues.windows(),
         clue.gen_clues.z(),
-        { mode = "n", keys = "<leader><space>", desc = "+Settings" },
-        { mode = "n", keys = "<leader>p", desc = "+Pick" },
+        { mode = "n", keys = "<leader>,", desc = "+Settings" },
+        { mode = "n", keys = "<leader><space>", desc = "+Pick" },
     },
     window = {
         delay = 200,
@@ -123,10 +123,10 @@ key("<leader>h", picker.builtin.help, "Pick: Help")
 key("<leader>;", picker.builtin.resume, "Pick: Resume")
 key("<leader>r", extra.pickers.registers, "Pick: Registers")
 key("<leader>m", extra.pickers.marks, "Pick: Marks")
-key("<leader>pc", extra.pickers.colorschemes, "Colorschemes")
-key("<leader>ph", extra.pickers.hl_groups, "Highlight groups")
-key("<leader>pk", extra.pickers.keymaps, "Keymaps")
-key("<leader>p;", extra.pickers.commands, "Commands")
+key("<leader><space>c", extra.pickers.colorschemes, "Colorschemes")
+key("<leader><space>h", extra.pickers.hl_groups, "Highlight groups")
+key("<leader><space>k", extra.pickers.keymaps, "Keymaps")
+key("<leader><space>;", extra.pickers.commands, "Commands")
 
 key("<leader>c", function()
     extra.pickers.lsp({ scope = "declaration" })

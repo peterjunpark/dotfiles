@@ -37,10 +37,8 @@ vim.o.ignorecase = true
 vim.o.iskeyword = "@,48-57,_,192-255,-"
 vim.o.signcolumn = "yes"
 vim.o.smartcase = true
--- vim.o.laststatus = 3
 vim.o.list = true
 vim.opt.listchars = {
-	-- leadmultispace = "»   ",
 	tab = "» ",
 	nbsp = "󱁐",
 	trail = "·",
@@ -52,7 +50,6 @@ vim.o.number = true
 vim.o.numberwidth = 1
 vim.o.relativenumber = true
 vim.o.scrolloff = 12
--- vim.o.showmode = false
 vim.o.signcolumn = "yes"
 vim.o.spelloptions = "camel"
 vim.o.splitkeep = "screen"
@@ -62,13 +59,10 @@ vim.o.swapfile = false
 vim.o.timeoutlen = 300
 vim.o.undofile = true
 vim.o.virtualedit = "block"
-vim.o.winborder = "single"
+vim.o.winborder = "rounded"
 -- vim.o.wrap = false
 
--- Sync clipboard between OS and Neovim.
-vim.schedule(function()
-	vim.o.clipboard = "unnamedplus"
-end)
+-- Don't sync the system clipboard, so the `+` register stays under our control.
 
 local ui_augroup = vim.api.nvim_create_augroup("peter.ui", { clear = true })
 
@@ -118,6 +112,19 @@ vim.keymap.set("v", "<C-/>", "gc", { desc = "Toggle comment selection", remap = 
 vim.keymap.set("n", "<C-_>", "gcc", { desc = "Toggle comment line", remap = true })
 vim.keymap.set("v", "<C-_>", "gc", { desc = "Toggle comment selection", remap = true })
 
+-- Helix-style yank/paste on the `+` register.
+key("<leader>y", '"+y', "Yank (clipboard)", "n")
+key("<leader>Y", '"+Y', "Yank line (clipboard)", "n")
+key("<leader>y", '"+y', "Yank selection (clipboard)", "v")
+key("<leader>Y", '"+Y', "Yank selection linewise (clipboard)", "v")
+key("<leader>p", '"+p', "Paste after (clipboard)")
+key("<leader>P", '"+P', "Paste before (clipboard)")
+key("<leader>d", '"+d', "Delete into clipboard (clipboard)")
+key("<leader>c", '"+c', "Change into clipboard (clipboard)")
+key("<leader>x", '"+x', "Delete into clipboard (clipboard)", "n")
+key("<leader>s", '"+s', "Substitute into clipboard (clipboard)", "n")
+key("<leader>i", '"+i', "Insert mode: paste before (clipboard)", "i")
+
 key("<C-d>", "<C-d>zz", "Scroll half page down and center")
 key("<C-u>", "<C-u>zz", "Scroll half page up and center")
 key("<C-f>", "<C-f>zz", "Scroll full page down and center")
@@ -130,15 +137,8 @@ key("<Esc>", "<cmd>nohlsearch<CR>", "Clear search highlights")
 key("<Tab>", "<cmd>bnext<CR>", "Go to next buffer")
 key("<Backspace>", "<cmd>bprev<CR>", "Go to previous buffer")
 
-key("<leader><space>r", "<cmd>restart<CR>", "Restart Neovim")
-key("<leader><space>u", vim.pack.update, "vim.pack: Update Neovim plugins")
-key("<leader><space>n", "<cmd>e $MYVIMRC<CR>", "Edit Neovim config")
-key("<leader><space>b", "<cmd>e ~/.bashrc<CR>", "Edit Bash config")
-key("<leader><space>l", "<cmd>checkhealth vim.lsp<CR>", "LSP info")
-key("<leader><space>c", function()
-	if vim.o.background == "light" then
-		vim.o.background = "dark"
-		return
-	end
-	vim.o.background = "light"
-end, "Toggle dark/light mode")
+key("<leader>,r", "<cmd>restart<CR>", "Restart Neovim")
+key("<leader>,u", vim.pack.update, "vim.pack: Update Neovim plugins")
+key("<leader>,n", "<cmd>e $MYVIMRC<CR>", "Edit Neovim config")
+key("<leader>,b", "<cmd>e ~/.bashrc<CR>", "Edit Bash config")
+key("<leader>,l", "<cmd>checkhealth vim.lsp<CR>", "LSP info")
