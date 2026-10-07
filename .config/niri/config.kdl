@@ -42,7 +42,7 @@ binds {
 	// Mod+X hotkey-overlay-title="Lock screen" { spawn "waylock -init-color 0x16181d -input-color 0x5de4c7 -input-alt-color 0xa6accd -fail-color 0xd0679d"; }
 
 	// Spawners {{{
-	Mod+B hotkey-overlay-title="Spawn web browser" repeat=false { spawn "helium"; }
+	Mod+B hotkey-overlay-title="Spawn web browser" repeat=false { spawn "firefox"; }
 	Mod+T hotkey-overlay-title="Spawn terminal" repeat=false { spawn "kitty"; }
 
 	Mod+P hotkey-overlay-title="Open clipboard" { spawn-sh "cliphist list | fuzzel -d -w 100 -l 20 --with-nth=2.. --accept-nth=2.. --prompt='clipboard> ' | head -1 | wl-copy"; }
