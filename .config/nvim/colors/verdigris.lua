@@ -361,7 +361,7 @@ local groups = {
     Define = { fg = p.flow },
     Macro = { fg = p.fg },
     PreCondit = { fg = p.flow },
-    Type = { fg = p.type },
+    Type = { fg = p.type, bold = true },
     StorageClass = { fg = p.type },
     Structure = { fg = p.type },
     Typedef = { fg = p.type },

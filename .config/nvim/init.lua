@@ -123,7 +123,6 @@ key("<leader>d", '"+d', "Delete into clipboard (clipboard)")
 key("<leader>c", '"+c', "Change into clipboard (clipboard)")
 key("<leader>x", '"+x', "Delete into clipboard (clipboard)", "n")
 key("<leader>s", '"+s', "Substitute into clipboard (clipboard)", "n")
-key("<leader>i", '"+i', "Insert mode: paste before (clipboard)", "i")
 
 key("<C-d>", "<C-d>zz", "Scroll half page down and center")
 key("<C-u>", "<C-u>zz", "Scroll half page up and center")

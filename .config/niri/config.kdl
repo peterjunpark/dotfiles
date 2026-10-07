@@ -29,12 +29,7 @@ output "HDMI-A-1" {
 recent-windows { off; }
 
 layout {
-  background-color "transparent"
-}
-
-layer-rule {
-  match namespace="^noctalia-wallpaper"
-  place-within-backdrop true
+  background-color "#16181d"
 }
 
 binds {
@@ -44,16 +39,16 @@ binds {
 	// Keymaps {{{
 	Mod+Q hotkey-overlay-title="Exit Niri"         { quit; }
 	Mod+Z hotkey-overlay-title="Turn off monitors" { power-off-monitors; }
-	Mod+X hotkey-overlay-title="Lock and suspend"  { spawn-sh "noctalia msg session lock-and-suspend"; }
-	Mod+V hotkey-overlay-title="Toggle theme"      { spawn-sh "noctalia msg theme-mode-toggle"; }
+	// Mod+X hotkey-overlay-title="Lock screen" { spawn "waylock -init-color 0x16181d -input-color 0x5de4c7 -input-alt-color 0xa6accd -fail-color 0xd0679d"; }
 
 	// Spawners {{{
-	Mod+B hotkey-overlay-title="Spawn Helium browser" repeat=false { spawn "helium"; }
-	Mod+T hotkey-overlay-title="Spawn Kitty terminal" repeat=false { spawn "kitty"; }
+	Mod+B hotkey-overlay-title="Spawn web browser" repeat=false { spawn "helium"; }
+	Mod+T hotkey-overlay-title="Spawn terminal" repeat=false { spawn "kitty"; }
 
-	Mod+P hotkey-overlay-title="Open Clipboard"     { spawn-sh "noctalia msg panel-toggle clipboard"; }
-	Mod+N hotkey-overlay-title="Open Notifications" { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
-	Mod+Slash hotkey-overlay-title="Open Launcher"  { spawn-sh "fuzzel"; }
+	Mod+P hotkey-overlay-title="Open clipboard" { spawn-sh "cliphist list | fuzzel -d -w 100 -l 20 --with-nth=2.. --accept-nth=2.. --prompt='clipboard> ' | head -1 | wl-copy"; }
+	Mod+N hotkey-overlay-title="Notification history" { spawn-sh "makoctl history | awk '/^Notification /{ id=$2; sub(\":\",\"\",id); s=$0; sub(/^Notification [0-9]+: /,\"\",s) } /^  Urgency: /{ printf \"%s\\t%s\\t%s\\n\", id, $2, s }' | fuzzel -d -w 100 -l 20 --with-nth=2.. --accept-nth=3.. --prompt='notifications> ' | head -1 | xargs -d '\n' -r notify-send -t 15000 -a mako-history"; }
+	Mod+Shift+N hotkey-overlay-title="Clear notifications" { spawn-sh "makoctl dismiss --all"; }
+	Mod+Slash hotkey-overlay-title="Open app launcher"  { spawn-sh "fuzzel"; }
 
 	Mod+Shift+Slash                            { show-hotkey-overlay; }
 	// }}}
@@ -115,11 +110,11 @@ binds {
         // }}}
 
        // Audio and monitor brightness {{{
-	XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
-	XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
-	XF86AudioMute        { spawn-sh "noctalia msg volume-down"; }
-	XF86MonBrightnessUp  { spawn-sh "noctalia msg brightness-up"; }
-	XF86MonBrightnessDown  { spawn-sh "noctalia msg brightness-down"; }
+	XF86AudioRaiseVolume { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+" ; }
+	XF86AudioLowerVolume { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+	XF86AudioMute        { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+	XF86MonBrightnessUp  { spawn-sh "brightnessctl set 5%+"; }
+	XF86MonBrightnessDown  { spawn-sh "brightnessctl set 5%-"; }
 	// }}}
         // }}}
 
@@ -133,9 +128,10 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d--%H-%M-%S.png"
 // }}}
 
 // Startup {{{
-spawn-at-startup "noctalia"
-// spawn-at-startup "waybar"
 spawn-at-startup "pipewire"
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-at-startup "sh" "-c" "wl-paste --watch cliphist store --primary; echo 'cliphist watcher exited, clipboard history will stop updating' >&2"
 // }}}
 
 // Miscellaneous {{{
@@ -145,4 +141,3 @@ hotkey-overlay {
 }
 // }}}
 
-include "noctalia.kdl"
