@@ -66,8 +66,11 @@ alias zg="lazygit"
 alias zgd='lazygit --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'
 alias zgp='lazygit --work-tree="$HOME/.password-store/"'
 
+alias g="git status"
 alias gs="git switch"
 alias gb="git branch"
+
+alias icat="kitten icat"
 
 oil() {
   nvim "${1:-.}"
