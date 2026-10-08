@@ -9,6 +9,7 @@ export GOPATH="$HOME/.go"
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 export HF_HOME="$HOME/.huggingface"
 export PNPM_HOME="$HOME/.local/share/pnpm"
+export ANDROID_HOME="$HOME/.android/Sdk"
 
 # ROCm
 export ROCM_PATH="$HOME/.rocm/install"
@@ -32,6 +33,8 @@ append_path "$GOPATH/bin"
 append_path "$HOME/.odin"
 append_path "$ROCM_PATH/bin"
 append_path "$HOME/.llamacpp/llama-b10930"
+append_path "$ANDROID_HOME/platform-tools"
+append_path "$ANDROID_HOME/emulator"
 # }}}
 
 # If not running interactively, don't do anything
