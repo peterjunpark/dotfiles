@@ -139,5 +139,10 @@ hotkey-overlay {
 	hide-not-bound
 	skip-at-startup
 }
+
+cursor {
+	xcursor-theme "Banana"
+	xcursor-size 40
+}
 // }}}
 
