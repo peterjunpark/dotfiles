@@ -1,0 +1,32 @@
+gui:
+    border: single
+    theme:
+        activeBorderColor: ["#5de4c7", "bold"]
+        inactiveBorderColor: ["#75869f"]
+        searchingActiveBorderColor: ["#89ddff", "bold"]
+        optionsTextColor: ["#91b4d5"]
+        selectedLineBgColor: ["#3c3f4e"]
+        inactiveViewSelectedLineBgColor: ["#a6accd"]
+        cherryPickedCommitFgColor: ["#5de4c7"]
+        cherryPickedCommitBgColor: ["#303340"]
+        markedBaseCommitFgColor: ["#fffac2"]
+        markedBaseCommitBgColor: ["#303340"]
+        unstagedChangesColor: ["#d0679d"]
+        defaultFgColor: ["#e4f0fb"]
+        authorColors:
+            "Peter Jun Park": "#5de4c7"
+            "Peter Park": "#5de4c7"
+            "peterjunpark": "#5de4c7"
+            "*": "#a6accd"
+        branchColorPatterns:
+            "main": "#5de4c7"
+            "master": "#5de4c7"
+            "develop": "#5fb3a1"
+            "release": "#89ddff"
+            "hotfix": "#d0679d"
+            "fix": "#d0679d"
+            "feat": "#add7ff"
+            "feature": "#add7ff"
+            "docs": "#c9909e"
+            "test": "#8489a4"
+            "chore": "#8489a4"
