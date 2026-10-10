@@ -649,10 +649,13 @@ local groups = {
     MiniClueHighlight = { fg = p.warn },
 
     -- mini.hipatterns
-    MiniHipatternsFixme = { fg = p.bg, bg = p.reject },
-    MiniHipatternsHack = { fg = p.bg, bg = p.warn },
-    MiniHipatternsNote = { fg = p.bg, bg = p.accent },
-    MiniHipatternsTodo = { fg = p.bg, bg = p.positive },
+    --
+    -- Underline only, text unchanged: same idiom as DiagnosticUnderline*,
+    -- sp colours the underline, fg inherits the underlying syntax.
+    MiniHipatternsFixme = { sp = p.reject, underline = true },
+    MiniHipatternsHack = { sp = p.warn, underline = true },
+    MiniHipatternsNote = { sp = p.accent, underline = true },
+    MiniHipatternsTodo = { sp = p.positive, underline = true },
 
     -- mini.indentscope
     MiniIndentscopeSymbol = { fg = p.type },

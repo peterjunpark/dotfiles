@@ -16,12 +16,16 @@
       "rev": "c2c4278beb759aa24b9506f56a67186a6cc2209c",
       "src": "https://github.com/nvim-mini/mini.ai"
     },
+    "mini.animate": {
+      "rev": "fe1257505eaec2b988aa1f80f6471db850d99bb1",
+      "src": "https://github.com/nvim-mini/mini.animate"
+    },
     "mini.bufremove": {
       "rev": "281bb1a2c60c3618c854bef2c0933276eb2362c2",
       "src": "https://github.com/nvim-mini/mini.bufremove"
     },
     "mini.clue": {
-      "rev": "02bde369582d2dd9af3195cde70310733856b79a",
+      "rev": "75e803eef5ca2be91e6c6030930e9f8723f2caae",
       "src": "https://github.com/nvim-mini/mini.clue"
     },
     "mini.cmdline": {
@@ -81,7 +85,7 @@
       "src": "https://github.com/nvim-mini/mini.tabline"
     },
     "nvim-lspconfig": {
-      "rev": "33497f4930d40f28a465d38a763a00fc6902c658",
+      "rev": "c59fc922f718fa055f69f5f3bc888f23211571eb",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "oil.nvim": {
