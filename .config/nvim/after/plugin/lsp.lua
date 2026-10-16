@@ -7,18 +7,18 @@ vim.pack.add({
 })
 
 vim.lsp.enable({
-	"bashls",   -- # xbps-install -S shellcheck && pnpm add -g bash-language-server
+	"bashls",   -- # xbps-install -S shellcheck && vp install -g bash-language-server
 	"clangd",   -- # xbps-install -S clang
-	"cssls",    -- # pnpm add -g vscode-langservers-extracted
+	"cssls",    -- # vp install -g vscode-langservers-extracted
 	"gopls",    -- $ go install golang.org/x/tools/gopls@latest
-	"html",     -- # pnpm add -g vscode-langservers-extracted
-	"jsonls",   -- # pnpm add -g vscode-langservers-extracted
+	"html",     -- # vp install -g vscode-langservers-extracted
+	"jsonls",   -- # vp install -g vscode-langservers-extracted
 	"lua_ls",   -- # xbps-install -S lua-language-server
-	"tailwindcss", -- # pnpm add -g @tailwindcss/language-server
+	"tailwindcss", -- # vp install -g @tailwindcss/language-server
 	"tinymist", -- # xbps-install -S tinymist
-	"tsc",      -- # pnpm add -g typescript
+	"tsc",      -- # vp install -g typescript
 	"ty",       -- # uv tool install ty@latest
-	"yamlls",   -- # pnpm add -g yaml-language-server
+	"yamlls",   -- # vp install -g yaml-language-server
 })
 
 vim.lsp.document_color.enable()

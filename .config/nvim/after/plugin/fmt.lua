@@ -20,7 +20,6 @@ conform.setup({
 		markdown = { "oxfmt" },
 		ocaml = { "ocamlformat" },
 		python = { "ruff_organize_imports", "ruff_format" },
-		svelte = { "biome-check" },
 		typescript = { "oxfmt" },
 		typescriptreact = { "oxfmt" },
 	},

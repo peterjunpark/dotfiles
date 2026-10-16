@@ -8,7 +8,6 @@ export MANPAGER="nvim +Man!"
 export GOPATH="$HOME/.go"
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 export HF_HOME="$HOME/.huggingface"
-export PNPM_HOME="$HOME/.local/share/pnpm"
 export ANDROID_HOME="$HOME/.android/Sdk"
 
 # ROCm
@@ -28,13 +27,15 @@ append_path() {
 }
 
 append_path "$HOME/.local/bin"
-append_path "$PNPM_HOME/bin"
 append_path "$GOPATH/bin"
 append_path "$HOME/.odin"
 append_path "$ROCM_PATH/bin"
 append_path "$HOME/.llamacpp/llama-b10930"
 append_path "$ANDROID_HOME/platform-tools"
 append_path "$ANDROID_HOME/emulator"
+
+# Vite+
+. "$HOME/.config/vite-plus/env"
 # }}}
 
 # If not running interactively, don't do anything
