@@ -1,15 +1,15 @@
---                                          .-----.   .------------------------.
---                                          | === |   |.-""""""""""""""""""""-.|
---                                          |-----|   ||                      ||
---                                          | === |   ||                      ||
---                                          |-----|   ||                      ||
---                                          | === |   ||    > nvim|           ||
---                                          |-----|   ||                      ||
---                                          |:::::|   |'-....................-'|
---                                          |_o___|   `""")----------------("""`
---                                                      /:::::::::||:::::::::\
---                                                     /::========||==hjkl==::\
---                                                    '"""""""""""''"""""""""""'
+--                                                  .-----.   .------------------------.
+--                                                  | === |   |.-""""""""""""""""""""-.|
+--                                                  |-----|   ||                      ||
+--                                                  | === |   ||                      ||
+--                                                  |-----|   ||                      ||
+--                                                  | === |   ||    > nvim|           ||
+--                                                  |-----|   ||                      ||
+--                                                  |:::::|   |'-....................-'|
+--                                                  |_o___|   `""")----------------("""`
+--                                                              /:::::::::||:::::::::\
+--                                                             /::========||==hjkl==::\
+--                                                            '"""""""""""''"""""""""""'
 vim.loader.enable()
 
 vim.g.mapleader = " "
@@ -30,6 +30,7 @@ vim.o.colorcolumn = "+1"
 vim.o.cursorline = true
 vim.o.cursorlineopt = "screenline,number"
 vim.o.cursorcolumn = true
+vim.o.exrc = true  -- Load trusted project-local config when working in a project.
 vim.o.formatoptions = "rqnl1j"
 vim.o.inccommand = "split"
 vim.o.infercase = true
@@ -61,8 +62,6 @@ vim.o.undofile = true
 vim.o.virtualedit = "block"
 vim.o.winborder = "single"
 -- vim.o.wrap = false
-
--- Don't sync the system clipboard, so the `+` register stays under our control.
 
 local ui_augroup = vim.api.nvim_create_augroup("peter.ui", { clear = true })
 
