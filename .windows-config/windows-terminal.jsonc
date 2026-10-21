@@ -1,0 +1,24 @@
+{
+	// copy into `settings.json` under `schemes`
+    "name": "Verdigris",
+    "background": "#1B1E28",
+    "foreground": "#A6ACCD",
+    "cursorColor": "#A6ACCD",
+    "selectionBackground": "#3C3F4E",
+    "black": "#1B1E28",
+    "red": "#D0679D",
+    "green": "#5DE4C7",
+    "yellow": "#FFFAC2",
+    "blue": "#89DDFF",
+    "purple": "#F087BD",
+    "cyan": "#89DDFF",
+    "white": "#E4F0FB",
+    "brightBlack": "#A6ACCD",
+    "brightRed": "#D797BE",
+    "brightGreen": "#5DE4C7",
+    "brightYellow": "#FFFAC2",
+    "brightBlue": "#ADD7FF",
+    "brightPurple": "#F087BD",
+    "brightCyan": "#ADD7FF",
+    "brightWhite": "#FFFFFF"
+}
