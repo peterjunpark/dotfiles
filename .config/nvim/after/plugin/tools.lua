@@ -68,6 +68,7 @@ clue.setup({
 		clue.gen_clues.z(),
 		{ mode = "n", keys = "<leader>,",       desc = "+Settings" },
 		{ mode = "n", keys = "<leader><space>", desc = "+Pick" },
+		{ mode = "n", keys = "<leader>l",       desc = "+LSP" },
 	},
 	window = {
 		delay = 200,
@@ -128,25 +129,22 @@ key("<leader><space>h", extra.pickers.hl_groups, "Highlight groups")
 key("<leader><space>k", extra.pickers.keymaps, "Keymaps")
 key("<leader><space>;", extra.pickers.commands, "Commands")
 
-key("<leader>c", function()
+key("<leader>lc", function()
 	extra.pickers.lsp({ scope = "declaration" })
 end, "Pick: LSP (declaration)")
-key("<leader>d", function()
-	extra.pickers.lsp({ scope = "definition" })
-end, "Pick: LSP (definition)")
-key("<leader>i", function()
+key("<leader>li", function()
 	extra.pickers.lsp({ scope = "implementation" })
 end, "Pick: LSP (implementation)")
-key("<leader>r", function()
+key("<leader>lr", function()
 	extra.pickers.lsp({ scope = "references" })
 end, "Pick: LSP (references)")
-key("<leader>t", function()
+key("<leader>lt", function()
 	extra.pickers.lsp({ scope = "type_definition" })
 end, "Pick: LSP (type definition)")
-key("<leader>s", function()
+key("<leader>ls", function()
 	extra.pickers.lsp({ scope = "document_symbol" })
 end, "Pick: LSP (document symbols)")
-key("<leader>S", function()
+key("<leader>lS", function()
 	extra.pickers.lsp({ scope = "workspace_symbol_live" })
 end, "Pick: LSP (workspace symbols)")
 

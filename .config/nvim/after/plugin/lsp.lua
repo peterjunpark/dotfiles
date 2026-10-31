@@ -34,6 +34,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	group = lsp_augroup,
 	callback = function(args)
 		vim.bo[args.buf].omnifunc = "v:lua.MiniCompletion.completefunc_lsp"
+		vim.keymap.set("n", "gd", vim.lsp.buf.definition, {
+			buffer = args.buf,
+			desc = "LSP: Go to definition",
+		})
 	end,
 })
 
@@ -51,7 +55,7 @@ vim.diagnostic.config({
 })
 
 vim.keymap.set("n", "<C-k>", vim.diagnostic.open_float, { desc = "Show diagnostics under cursor" })
-vim.keymap.set("n", "<leader>x", vim.diagnostic.setloclist, { desc = "Open quickfix list" })
-vim.keymap.set("n", "<leader><space>x", function()
+vim.keymap.set("n", "<leader>lx", vim.diagnostic.setloclist, { desc = "LSP: Diagnostics to quickfix list" })
+vim.keymap.set("n", "<leader>,x", function()
 	vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "Toggle diagnostics" })
