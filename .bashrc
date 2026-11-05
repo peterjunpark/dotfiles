@@ -73,6 +73,42 @@ alias gb="git branch"
 
 alias icat="kitten icat"
 
+take() {
+  if [ -z "$1" ]; then
+    echo "Usage: take DIRECTORY..." >&2
+    return 1
+  fi
+
+  local target="$1"
+  local parent="$target"
+  local created_part=""
+
+  # Find the deepest parent directory that already exists
+  while [ -n "$parent" ] && [ ! -d "$parent" ]; do
+    basename_part=$(basename "$parent")
+    if [ -z "$created_part" ]; then
+      created_part="$basename_part"
+    else
+      created_part="$basename_part/$created_part"
+    fi
+    parent=$(dirname "$parent")
+  done
+
+  # Create the directory and move into it
+  mkdir -p "$target" && cd "$target"
+
+  local current_pwd=$(pwd)
+
+  if [ -z "$created_part" ]; then
+    # Everything already existed
+    echo "$current_pwd"
+  else
+    local base_pwd="${current_pwd%/$created_part}"
+
+    echo -e "${base_pwd}/\e[1;32m${created_part}\e[0m"
+  fi
+}
+
 oil() {
   nvim "${1:-.}"
 }
