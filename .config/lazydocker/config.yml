@@ -1,7 +1,7 @@
 gui:
     border: single
     theme:
-        activeBorderColor: ["#5de4c7", "bold"]
-        inactiveBorderColor: ["#75869f"]
-        selectedLineBgColor: ["#3c3f4e"]
-        optionsTextColor: ["#91b4d5"]
+        activeBorderColor: ["#8CF8F7", "bold"]
+        inactiveBorderColor: ["#9B9EA4"]
+        selectedLineBgColor: ["#2C2E33"]
+        optionsTextColor: ["#A6DBFF"]

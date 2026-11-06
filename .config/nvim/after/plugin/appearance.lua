@@ -6,7 +6,13 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-mini/mini.tabline" },
 })
 
-vim.cmd.colorscheme("verdigris")
+local terminal_palette = {
+	"#14161B", "#C49692", "#8BBE97", "#C2AE76", "#82AAC6", "#C49DC6", "#6EC0C0", "#E0E2EA",
+	"#4F5258", "#FFC0B9", "#B3F6C0", "#FCE094", "#A6DBFF", "#FFCAFF", "#8CF8F7", "#EEF1F8",
+}
+for i, hex in ipairs(terminal_palette) do
+	vim.g["terminal_color_" .. (i - 1)] = hex
+end
 
 local icons = require("mini.icons")
 local icons_config = {}

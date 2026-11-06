@@ -1,7 +1,7 @@
-font=Unifont 13
-background-color=#303340
-text-color=#e4f0fb
-border-color=#5fb3a1
+font=Unifont 16
+background-color=#07080D
+text-color=#E0E2EA
+border-color=#B3F6C0
 border-size=2
 border-radius=0
 
@@ -30,15 +30,15 @@ history=1
 
 sort=-time
 
-progress-color=#5de4c7
+progress-color=#8CF8F7
 
 format=<b>%a</b>\n%s\n%b
 
 [urgency=low]
-border-color=#5a7186
+border-color=#9B9EA4
 
 [urgency=critical]
-border-color=#d0679d
+border-color=#FFC0B9
 
 [actionable=true]
-on-button-right=exec makoctl menu -n "$id" -- fuzzel --dmenu -w 100 -l 20 --prompt="action> " --prompt-color=#5de4c7 --placeholder="no actions"
+on-button-right=exec makoctl menu -n "$id" -- fuzzel --dmenu -w 100 -l 20 --prompt="action> " --prompt-color=#8CF8F7 --placeholder="no actions"

@@ -29,7 +29,7 @@ output "HDMI-A-1" {
 recent-windows { off; }
 
 layout {
-  background-color "#16181d"
+  background-color "#14161B"
 }
 
 binds {
@@ -39,7 +39,7 @@ binds {
 	// Keymaps {{{
 	Mod+Q hotkey-overlay-title="Exit Niri"         { quit; }
 	Mod+Z hotkey-overlay-title="Turn off monitors" { power-off-monitors; }
-	// Mod+X hotkey-overlay-title="Lock screen" { spawn "waylock -init-color 0x16181d -input-color 0x5de4c7 -input-alt-color 0xa6accd -fail-color 0xd0679d"; }
+	// Mod+X hotkey-overlay-title="Lock screen" { spawn "waylock -init-color 0x14161B -input-color 0x8CF8F7 -input-alt-color 0xC4C6CD -fail-color 0xFFC0B9"; }
 
 	// Spawners {{{
 	Mod+B hotkey-overlay-title="Spawn web browser" repeat=false { spawn "firefox"; }

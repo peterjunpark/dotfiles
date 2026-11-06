@@ -1,32 +1,32 @@
 gui:
     border: single
     theme:
-        activeBorderColor: ["#5de4c7", "bold"]
-        inactiveBorderColor: ["#75869f"]
-        searchingActiveBorderColor: ["#89ddff", "bold"]
-        optionsTextColor: ["#91b4d5"]
-        selectedLineBgColor: ["#3c3f4e"]
-        inactiveViewSelectedLineBgColor: ["#a6accd"]
-        cherryPickedCommitFgColor: ["#5de4c7"]
-        cherryPickedCommitBgColor: ["#303340"]
-        markedBaseCommitFgColor: ["#fffac2"]
-        markedBaseCommitBgColor: ["#303340"]
-        unstagedChangesColor: ["#d0679d"]
-        defaultFgColor: ["#e4f0fb"]
+        activeBorderColor: ["#8CF8F7", "bold"]
+        inactiveBorderColor: ["#9B9EA4"]
+        searchingActiveBorderColor: ["#FCE094", "bold"]
+        optionsTextColor: ["#A6DBFF"]
+        selectedLineBgColor: ["#2C2E33"]
+        inactiveViewSelectedLineBgColor: ["#4F5258"]
+        cherryPickedCommitFgColor: ["#B3F6C0"]
+        cherryPickedCommitBgColor: ["#2C2E33"]
+        markedBaseCommitFgColor: ["#FCE094"]
+        markedBaseCommitBgColor: ["#2C2E33"]
+        unstagedChangesColor: ["#FFC0B9"]
+        defaultFgColor: ["#E0E2EA"]
         authorColors:
-            "Peter Jun Park": "#5de4c7"
-            "Peter Park": "#5de4c7"
-            "peterjunpark": "#5de4c7"
-            "*": "#a6accd"
+            "Peter Jun Park": "#8CF8F7"
+            "Peter Park": "#8CF8F7"
+            "peterjunpark": "#8CF8F7"
+            "*": "#9B9EA4"
         branchColorPatterns:
-            "main": "#5de4c7"
-            "master": "#5de4c7"
-            "develop": "#5fb3a1"
-            "release": "#89ddff"
-            "hotfix": "#d0679d"
-            "fix": "#d0679d"
-            "feat": "#add7ff"
-            "feature": "#add7ff"
-            "docs": "#c9909e"
-            "test": "#8489a4"
-            "chore": "#8489a4"
+            "main": "#8CF8F7"
+            "master": "#8CF8F7"
+            "develop": "#B3F6C0"
+            "release": "#A6DBFF"
+            "hotfix": "#FFC0B9"
+            "fix": "#FFC0B9"
+            "feat": "#FFCAFF"
+            "feature": "#FFCAFF"
+            "docs": "#9B9EA4"
+            "test": "#C4C6CD"
+            "chore": "#C4C6CD"

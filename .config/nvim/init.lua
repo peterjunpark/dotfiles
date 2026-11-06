@@ -30,7 +30,7 @@ vim.o.colorcolumn = "+1"
 vim.o.cursorline = true
 vim.o.cursorlineopt = "screenline,number"
 vim.o.cursorcolumn = true
-vim.o.exrc = true  -- Load trusted project-local config when working in a project.
+vim.o.exrc = true -- Load trusted project-local config when working in a project.
 vim.o.formatoptions = "rqnl1j"
 vim.o.inccommand = "split"
 vim.o.infercase = true
@@ -138,3 +138,12 @@ key("<leader>,u", vim.pack.update, "vim.pack: Update Neovim plugins")
 key("<leader>,n", "<cmd>e $MYVIMRC<CR>", "Edit Neovim config")
 key("<leader>,b", "<cmd>e ~/.bashrc<CR>", "Edit Bash config")
 key("<leader>,l", "<cmd>checkhealth vim.lsp<CR>", "LSP info")
+key("<leader>,d", function()
+	if vim.o.background == "dark" then
+		vim.o.background = "light"
+		print("set background=light")
+	else
+		vim.o.background = "dark"
+		print("set background=dark")
+	end
+end, "Toggle background")
