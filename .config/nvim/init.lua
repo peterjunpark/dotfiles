@@ -43,8 +43,8 @@ vim.opt.listchars = {
 	tab = "» ",
 	nbsp = "󱁐",
 	trail = "·",
-	precedes = "",
-	extends = "",
+	precedes = "⦉",
+	extends = "⦊",
 }
 vim.o.mouse = "a"
 vim.o.number = true

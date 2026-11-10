@@ -46,7 +46,7 @@ require("mini.snippets").setup()
 vim.diagnostic.config({
 	severity_sort = true,
 	virtual_text = {
-		prefix = square_icon,
+		prefix = "✕ ",
 		current_line = true,
 		virt_text_pos = "eol_right_align",
 		source = "if_many",

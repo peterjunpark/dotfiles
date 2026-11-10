@@ -105,6 +105,14 @@ picker.setup({
 local extra = require("mini.extra")
 extra.setup()
 
+picker.registry.godoc = function()
+	require("godoc").pick()
+end
+
+vim.api.nvim_create_user_command("GoDoc", function(opts)
+	require("godoc").pick(vim.trim(opts.args))
+end, { nargs = "?", desc = "Search Go documentation" })
+
 local function pick_buffers()
 	picker.builtin.buffers({}, {
 		mappings = {
