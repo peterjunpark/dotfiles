@@ -130,7 +130,7 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d--%H-%M-%S.png"
 
 // Startup {{{
 spawn-at-startup "pipewire"
-spawn-at-startup "waybar"
+spawn-sh-at-startup "exec python3 $HOME/.config/kitty/status-bar/bar.py >>${XDG_RUNTIME_DIR:-/tmp}/kitty-status-bar.log 2>&1"
 spawn-at-startup "mako"
 spawn-sh-at-startup "wl-paste --watch cliphist store --primary; echo 'cliphist watcher exited, clipboard history will stop updating' >&2"
 // }}}
