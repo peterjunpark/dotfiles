@@ -211,6 +211,64 @@ def gpu_hwmon():
     return fallback
 
 
+# MPRIS
+def gvariant_unescape(text):
+    out = []
+    index = 0
+    while index < len(text):
+        char = text[index]
+        if char != "\\" or index + 1 >= len(text):
+            out.append(char)
+            index += 1
+            continue
+        escaped = text[index + 1]
+        if escaped == "u" and index + 5 < len(text):
+            try:
+                out.append(chr(int(text[index + 2:index + 6], 16)))
+                index += 6
+                continue
+            except ValueError:
+                pass
+        out.append(
+            {"n": "\n", "t": "\t", "r": "\r", "\\": "\\", "'": "'", '"': '"'}.get(
+                escaped, escaped
+            )
+        )
+        index += 2
+    return "".join(out)
+
+
+def gvariant_string(text, key):
+    match = re.search(rf"'{re.escape(key)}':\s*<'((?:\\.|[^'])*)'>", text)
+    return gvariant_unescape(match.group(1)) if match else ""
+
+
+def gvariant_strings(text, key):
+    match = re.search(rf"'{re.escape(key)}':\s*<\[(.*?)\]>", text, re.DOTALL)
+    if not match:
+        return []
+    return [
+        gvariant_unescape(value)
+        for value in re.findall(r"'((?:\\.|[^'])*)'", match.group(1))
+    ]
+
+
+def mpris_players():
+    output = run(
+        [
+            "gdbus",
+            "call",
+            "--session",
+            "--dest", "org.freedesktop.DBus",
+            "--object-path", "/org/freedesktop/DBus",
+            "--method", "org.freedesktop.DBus.ListNames",
+        ],
+        timeout=1.5,
+    )
+    return re.findall(r"org\.mpris\.MediaPlayer2\.[A-Za-z0-9_.-]+", output)
+
+
+
 # --------------------------------------------------------------------------- #
 # bar state + rendering
 # --------------------------------------------------------------------------- #
@@ -346,22 +404,38 @@ class Bar:
         self.net = {"kind": "off"}
 
     def sample_media(self):
-        output = run(
-            ["playerctl", "metadata", "--format", "{{status}}\x1f{{artist}}\x1f{{title}}"],
-            timeout=2.0,
-        ).rstrip("\n")
-        if not output:
-            self.media = None
-            return
-        fields = output.split("\x1f", 2)
-        if len(fields) != 3:
-            self.media = None
-            return
-        status, artist, title = (clean(field) for field in fields)
-        if status.lower() not in ("playing", "paused") or not (artist or title):
-            self.media = None
-            return
-        self.media = {"status": status.lower(), "artist": artist, "title": title}
+        chosen = None
+        for player in mpris_players():
+            output = run(
+                [
+                    "gdbus",
+                    "call",
+                    "--session",
+                    "--dest", player,
+                    "--object-path", "/org/mpris/MediaPlayer2",
+                    "--method", "org.freedesktop.DBus.Properties.GetAll",
+                    "org.mpris.MediaPlayer2.Player",
+                ],
+                timeout=2.0,
+            )
+            status = gvariant_string(output, "PlaybackStatus").lower()
+            if status not in ("playing", "paused"):
+                continue
+            title = clean(gvariant_string(output, "xesam:title"))
+            artists = gvariant_strings(output, "xesam:artist")
+            if artists:
+                artist = clean(", ".join(artists))
+            else:
+                artist = clean(gvariant_string(output, "xesam:artist"))
+            if not (title or artist):
+                continue
+            candidate = {"status": status, "artist": artist, "title": title}
+            if status == "playing":
+                chosen = candidate
+                break
+            if chosen is None:
+                chosen = candidate
+        self.media = chosen
 
     # -- rendering ---------------------------------------------------------
 
