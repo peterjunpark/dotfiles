@@ -11,6 +11,7 @@
 	conflictStyle = zdiff3
 [alias]
 	dotfiles = !git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME
+	yank = cherry-pick
 [includeIf "gitdir:**/amd/**"]
 	path = $HOME/.amd_gitconfig
 

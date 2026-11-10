@@ -67,10 +67,6 @@ alias zg="lazygit"
 alias zgd='lazygit --git-dir="$HOME/.dotfiles/" --work-tree="$HOME"'
 alias zgp='lazygit --work-tree="$HOME/.password-store/"'
 
-alias g="git status"
-alias gs="git switch"
-alias gb="git branch"
-
 alias icat="kitten icat"
 
 take() {
@@ -107,9 +103,5 @@ take() {
 
     echo -e "${base_pwd}/\e[1;32m${created_part}\e[0m"
   fi
-}
-
-oil() {
-  nvim "${1:-.}"
 }
 # }}}
