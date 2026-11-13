@@ -7,8 +7,14 @@
 	editor = nvim
 [diff]
 	algorithm = histogram
+	tool = nvimdiff
+[difftool "nvimdiff"]
+	cmd = nvim -d "$LOCAL" "$REMOTE"
 [merge]
 	conflictStyle = zdiff3
+	tool = nvimdiff
+[mergetool "nvimdiff"]
+	cmd = nvim -d "$LOCAL" "$MERGED" "$REMOTE"
 [push]
 	useForceIfIncludes = true
 [alias]
