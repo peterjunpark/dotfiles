@@ -15,6 +15,7 @@ conform.setup({
 		json = { "oxfmt" },
 		jsonc = { "oxfmt" },
 		markdown = { "oxfmt" },
+		odin = { "odinfmt" },
 		python = { "ruff_organize_imports", "ruff_format" },
 		typescript = { "oxfmt" },
 		typescriptreact = { "oxfmt" },

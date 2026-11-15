@@ -6,18 +6,19 @@ vim.pack.add({
 })
 
 vim.lsp.enable({
-	"bashls",   -- # xbps-install -S shellcheck && vp install -g bash-language-server
-	"clangd",   -- # xbps-install -S clang
-	"cssls",    -- # vp install -g vscode-langservers-extracted
-	"gopls",    -- $ go install golang.org/x/tools/gopls@latest
-	"html",     -- # vp install -g vscode-langservers-extracted
-	"jsonls",   -- # vp install -g vscode-langservers-extracted
-	"lua_ls",   -- # xbps-install -S lua-language-server
+	"bashls",      -- # xbps-install -S shellcheck && vp install -g bash-language-server
+	"clangd",      -- # xbps-install -S clang
+	"cssls",       -- # vp install -g vscode-langservers-extracted
+	"gopls",       -- $ go install golang.org/x/tools/gopls@latest
+	"html",        -- # vp install -g vscode-langservers-extracted
+	"jsonls",      -- # vp install -g vscode-langservers-extracted
+	"lua_ls",      -- # xbps-install -S lua-language-server
+	"ols",         -- # github.com/DanielGavin/ols
 	"tailwindcss", -- # vp install -g @tailwindcss/language-server
-	"tinymist", -- # xbps-install -S tinymist
-	"tsc",      -- # vp install -g typescript
-	"ty",       -- # uv tool install ty@latest
-	"yamlls",   -- # vp install -g yaml-language-server
+	"tinymist",    -- # xbps-install -S tinymist
+	"tsc",         -- # vp install -g typescript
+	"ty",          -- # uv tool install ty@latest
+	"yamlls",      -- # vp install -g yaml-language-server
 })
 
 vim.lsp.document_color.enable()

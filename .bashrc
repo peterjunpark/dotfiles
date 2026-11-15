@@ -28,7 +28,8 @@ append_path() {
 
 append_path "$HOME/.local/bin"
 append_path "$GOPATH/bin"
-append_path "$HOME/.odin"
+append_path "$HOME/.odin/Odin"
+append_path "$HOME/.odin/ols"
 append_path "$ROCM_PATH/bin"
 append_path "$HOME/.llamacpp/llama-b10930"
 append_path "$ANDROID_HOME/platform-tools"
