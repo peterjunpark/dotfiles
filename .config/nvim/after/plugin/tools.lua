@@ -217,6 +217,12 @@ oil.setup({
 		border = vim.o.winborder,
 	},
 })
-key("<leader>e", oil.open, "Oil: Current directory")
+key("<leader>e", function()
+	if vim.b.notepad then
+		oil.open(vim.fn.getcwd())
+	else
+		oil.open()
+	end
+end, "Oil: Current directory")
 
 require("terminal").setup()
