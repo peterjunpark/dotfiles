@@ -12,7 +12,6 @@ export ANDROID_HOME="$HOME/.android/Sdk"
 
 # ROCm
 export ROCM_PATH="$HOME/.rocm/install"
-export LD_LIBRARY_PATH="$ROCM_PATH/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 # Uncomment to pin ROCm/HIP to a single GPU:
 # export HIP_VISIBLE_DEVICES=0
 # export ROCR_VISIBLE_DEVICES=0
@@ -25,12 +24,16 @@ prepend_path() {
 append_path() {
   [[ -d $1 && :$PATH: != *:$1:* ]] && PATH="${PATH:+$PATH:}$1"
 }
+prepend_ld_path() {
+  [[ -d $1 && :${LD_LIBRARY_PATH:-}: != *:$1:* ]] && export LD_LIBRARY_PATH="$1${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+}
 
 append_path "$HOME/.local/bin"
 append_path "$GOPATH/bin"
 append_path "$HOME/.odin/Odin"
 append_path "$HOME/.odin/ols"
 append_path "$ROCM_PATH/bin"
+prepend_ld_path "$ROCM_PATH/lib"
 append_path "$HOME/.llamacpp/llama-b10930"
 append_path "$ANDROID_HOME/platform-tools"
 append_path "$ANDROID_HOME/emulator"
