@@ -34,10 +34,10 @@ append_path "$ROCM_PATH/bin"
 append_path "$HOME/.llamacpp/llama-b10930"
 append_path "$ANDROID_HOME/platform-tools"
 append_path "$ANDROID_HOME/emulator"
+# }}}
 
 # Vite+
-. "$HOME/.config/vite-plus/env"
-# }}}
+[ -f "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
 
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
@@ -94,9 +94,10 @@ take() {
   done
 
   # Create the directory and move into it
-  mkdir -p "$target" && cd "$target"
+  mkdir -p "$target" && (cd "$target" || return)
 
-  local current_pwd=$(pwd)
+  local current_pwd
+  current_pwd=$(pwd)
 
   if [ -z "$created_part" ]; then
     # Everything already existed
