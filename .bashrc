@@ -58,7 +58,9 @@ shopt -s autocd cdspell
 
 # Aliases {{{
 alias grep="grep --color=auto"
-alias ls="ls --color=auto"
+alias ls="ls -CF --color=auto"
+alias ll="ls -lah"
+alias la="ls -A"
 alias open="xdg-open"
 # alias rm="trash-put"
 
