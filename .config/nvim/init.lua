@@ -15,6 +15,9 @@ vim.loader.enable()
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 vim.g.have_nerd_font = true
+if vim.fn.has("wsl") == 1 or vim.fn.has("termux") == 1 then
+	vim.g.have_nerd_font = false
+end
 
 -- :options
 vim.o.autoread = true

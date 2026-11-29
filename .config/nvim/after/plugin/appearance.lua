@@ -16,7 +16,7 @@ end
 
 local icons = require("mini.icons")
 local icons_config = {}
-if vim.fn.has("wsl") == 1 then
+if not vim.g.have_nerd_font then
 	icons_config = { style = "ascii" }
 end
 icons.setup(icons_config)
