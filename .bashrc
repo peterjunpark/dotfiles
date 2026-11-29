@@ -40,7 +40,7 @@ append_path "$ANDROID_HOME/emulator"
 # }}}
 
 # Vite+
-[ -f "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
+[[ -f "$HOME/.config/vite-plus/env" ]] && . "$HOME/.config/vite-plus/env"
 
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
@@ -76,38 +76,38 @@ alias zgp='lazygit --work-tree="$HOME/.password-store/"'
 alias icat="kitten icat"
 
 take() {
-  if [ -z "$1" ]; then
+  if [[ -z "$1" ]]; then
     echo "Usage: take DIRECTORY..." >&2
     return 1
   fi
 
-  local target="$1"
+  local target="${1%/}"
+  : "${target:=/}"
   local parent="$target"
   local created_part=""
 
   # Find the deepest parent directory that already exists
-  while [ -n "$parent" ] && [ ! -d "$parent" ]; do
-    basename_part=$(basename "$parent")
-    if [ -z "$created_part" ]; then
-      created_part="$basename_part"
+  while [[ -n "$parent" && ! -d "$parent" ]]; do
+    local basename_part="${parent##*/}"
+    created_part="${basename_part}${created_part:+/$created_part}"
+
+    if [[ $parent == */* ]]; then
+      parent="${parent%/*}"
+      : "${parent:=/}"
     else
-      created_part="$basename_part/$created_part"
+      parent=""
     fi
-    parent=$(dirname "$parent")
   done
 
   # Create the directory and move into it
-  mkdir -p "$target" && (cd "$target" || return)
+  mkdir -p "$target" && cd "$target" || return
 
-  local current_pwd
-  current_pwd=$(pwd)
+  local current_pwd="$PWD"
 
-  if [ -z "$created_part" ]; then
-    # Everything already existed
+  if [[ -z "$created_part" ]]; then
     echo "$current_pwd"
   else
-    local base_pwd="${current_pwd%/$created_part}"
-
+    local base_pwd="${current_pwd%/"$created_part"}"
     echo -e "${base_pwd}/\e[1;32m${created_part}\e[0m"
   fi
 }
