@@ -42,7 +42,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
-require("mini.snippets").setup()
+local snippets = require("mini.snippets")
+snippets.setup()
+vim.api.nvim_create_autocmd("InsertLeave", {
+	group = lsp_augroup,
+	callback = function()
+		while snippets.session.get() do
+			snippets.session.stop()
+		end
+	end,
+})
 
 vim.diagnostic.config({
 	severity_sort = true,
