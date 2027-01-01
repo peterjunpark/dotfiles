@@ -16,3 +16,6 @@ indent_size = 4
 indent_style = space
 indent_size = 3
 
+[{.clangd,*.yaml,*.yml}]
+indent_style = space
+indent_size = 2
