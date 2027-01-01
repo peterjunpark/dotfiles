@@ -26,3 +26,12 @@ require("mini.notify").setup()
 require("mini.statuscolumn").setup()
 require("mini.statusline").setup()
 require("mini.tabline").setup()
+
+-- Use undercurls instead of underlines for diagnostics.
+vim.cmd([[
+	highlight DiagnosticUnderlineError gui=undercurl cterm=undercurl
+	highlight DiagnosticUnderlineWarn  gui=undercurl cterm=undercurl
+	highlight DiagnosticUnderlineInfo  gui=undercurl cterm=undercurl
+	highlight DiagnosticUnderlineHint  gui=undercurl cterm=undercurl
+	highlight DiagnosticUnderlineOk    gui=undercurl cterm=undercurl
+]])
