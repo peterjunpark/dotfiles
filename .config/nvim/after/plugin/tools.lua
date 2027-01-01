@@ -156,7 +156,37 @@ key("<leader>lS", function()
 	extra.pickers.lsp({ scope = "workspace_symbol_live" })
 end, "Pick: LSP (workspace symbols)")
 
-key("<leader>q", require("mini.bufremove").delete, "Delete buffer")
+local bufremove = require("mini.bufremove")
+key("<leader>q", bufremove.delete, "Delete buffer")
+key("<leader>Q", function()
+	local bufnr = vim.api.nvim_get_current_buf()
+	local path = vim.api.nvim_buf_get_name(bufnr)
+
+	if path == "" or vim.fn.filereadable(path) == 0 then
+		vim.notify("Current buffer is not a readable file", vim.log.levels.WARN)
+		return
+	end
+
+	local message = "Permanently delete " .. path .. "?"
+	if vim.bo[bufnr].modified then
+		message = "Discard unsaved changes and permanently delete " .. path .. "?"
+	end
+	if vim.fn.confirm(message, "&Yuh\n&Nah", 2) ~= 1 then
+		return
+	end
+
+	if not bufremove.delete(bufnr, true) then
+		return
+	end
+
+	local ok, err = vim.uv.fs_unlink(path)
+	if not ok then
+		vim.notify("File could not be deleted: " .. err, vim.log.levels.ERROR)
+		return
+	end
+
+	vim.notify("Deleted " .. path)
+end, "Delete buffer and file")
 
 local oil = require("oil")
 local oil_detail = false
