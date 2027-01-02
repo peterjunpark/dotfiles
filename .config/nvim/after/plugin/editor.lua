@@ -51,6 +51,3 @@ require("mini.ai").setup()
 require("mini.splitjoin").setup()
 require("mini.surround").setup()
 
-local notepad = require("notepad")
-notepad.setup()
-vim.keymap.set("n", "<leader>n", notepad.open, { desc = "Open notepad" })
